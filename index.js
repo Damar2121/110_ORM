@@ -27,6 +27,16 @@ db.sequelize.sync()
         } catch (error) {}
         res.send({message: error.message});
         });
+
+      app.get('/komik', async (req, res) => {
+        try {
+            const komiks = await db.Komik.findAll();
+            res.send(komiks);
+        } catch (error) {
+            res.send({message: error.message});
+        }
+    });
+
     
 
 
