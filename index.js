@@ -53,6 +53,20 @@ db.sequelize.sync()
         }
     });
 
+    app.delete('/komik/:id', async (req, res) => {
+        const id = req.params.id;
+        try {
+        const id = req.params.id;
+        if (!komik) {   
+            return res.status(404).send({message: 'Komik not found'});
+        }
+        await komik.destroy();
+        res.send({message: 'Komik berhasil dihapus'});
+    } catch (error) {
+        res.status(500).send(err)
+    };
+    });
+
     
 
 
