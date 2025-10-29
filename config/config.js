@@ -1,6 +1,6 @@
 require("dotenv").config();
 
-{
+
 
   const development = {
     username: process.env.DB_USERNAME,
@@ -33,4 +33,4 @@ require("dotenv").config();
     test,
     production
   };
-}
+
